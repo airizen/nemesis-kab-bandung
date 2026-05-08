@@ -50,9 +50,9 @@
   }
 
   const FILTERS = [
-    { key: 'central', label: 'Kementerian/Lembaga' },
-    { key: 'provinsi', label: 'Pemprov' },
-    { key: 'kabkota', label: 'Pemkot' },
+    { key: 'central', label: 'ODP Kabupaten Bandung' },
+    { key: 'provinsi', label: 'Dinas Daerah' },
+    { key: 'kabkota', label: 'Kecamatan' },
     { key: 'other', label: 'Others' },
   ];
 
@@ -495,7 +495,13 @@
   }
 
   function getFilteredAreasForSidebar() {
-    let areas = getActiveAreas().filter((area) => areaMatchesCurrentView(area));
+    let areas = getActiveAreas().filter(
+      (area) =>
+        areaMatchesCurrentView(area) &&
+        // area.displayName.toLowerCase().includes('Kabupaten Bandung')
+        area.displayName.toLowerCase() === 'kab. bandung'
+        );
+    // let areas = getActiveAreas().filter((area) => areaMatchesCurrentView(area));
 
     if (state.search) {
       const query = state.search.toLowerCase();
@@ -652,7 +658,7 @@
 
   function sortControl() {
     const placeholder = isCentralOwnerMode()
-      ? 'Cari kementerian/lembaga...'
+      ? 'Cari ODP Kabupaten Bandung...' 
       : isProvinceView()
         ? 'Cari provinsi...'
         : 'Cari kabupaten/kota...';
